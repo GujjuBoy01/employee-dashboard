@@ -1,5 +1,6 @@
+import type { RawEmployee } from "../types/employee";
 
-export const employees = [
+export const employees: RawEmployee[] = [
     {
         id: 1,
         name: "Rahul Sharma",

@@ -5,8 +5,8 @@ import { Grid, GridColumn } from "@progress/kendo-react-grid";
 import { formatDateTime } from "../../utils/formatDate&Time";
 import { formatTimeAgo } from "../../utils/formatTimeAgo";
 import { getActivityIcon } from "../../utils/activityIcons";
-import { FaFileExport } from "react-icons/fa";
-import { exportToCSV } from "../../services/exportService";
+// import { FaFileExport } from "react-icons/fa";
+// import { exportToCSV } from "../../services/exportService";
 import ExportButton from "../../components/common/ExportButton";
 
 export default function ActivityLogsPage(){
@@ -36,12 +36,12 @@ export default function ActivityLogsPage(){
         return matchSearch && matchAction;
     });
 
-    const exportLogs = 
-        filteredLogs.map(log => ({
-            Action: log.action,
-            Target: log.target,
-            Timestamp: log.timestamp,
-        }))
+    // const exportLogs = 
+    //     filteredLogs.map(log => ({
+    //         Action: log.action,
+    //         Target: log.target,
+    //         Timestamp: log.timestamp,
+    //     }));
 
     return(
         <div className="space-y-6">

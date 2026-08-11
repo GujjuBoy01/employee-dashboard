@@ -1,7 +1,16 @@
 import { employees } from "../data/employees"
-import type { Employee } from "../types/employee";
+import type { Employee, RawEmployee, } from "../types/employee";
 
 const STORAGE_KEY = "employees";
+
+const normalizeEmployees = (employeesData: RawEmployee[]): Employee[] => {
+    return employeesData.map((employee) => ({
+        ...employee,
+        dob: employee.dob
+            ? new Date(employee.dob)
+            : null,
+    }));
+};
 
 export const getEmployees = (): Employee[] => {
 
@@ -9,11 +18,9 @@ export const getEmployees = (): Employee[] => {
 
     if(storedEmployees){
 
-        const parsedEmployees = 
-            JSON.parse(storedEmployees);
+        const parsedEmployees: RawEmployee[] = JSON.parse(storedEmployees);
 
-        return parsedEmployees.map(
-            (employee: Employee) => ({
+        return parsedEmployees.map((employee) => ({
                 ...employee,
                 dob: employee.dob
                     ? new Date(employee.dob)
@@ -21,10 +28,12 @@ export const getEmployees = (): Employee[] => {
             })
         );
     }
+    
+    const normalizedEmployees = normalizeEmployees(employees);
+        
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizedEmployees));
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(employees));
-
-    return employees;
+    return normalizedEmployees;
 }
 
 export const saveEmployees = (employessData: Employee[]) => {

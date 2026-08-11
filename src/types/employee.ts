@@ -1,3 +1,4 @@
+
 export interface Employee{
     id: number;
     name: string;
@@ -24,3 +25,7 @@ export type EmployeeStatus =
     | "On Leave";
 
 export type EmployeeFormData = Omit<Employee,"id">;
+
+export type RawEmployee = Omit<Employee, "dob"> & {
+    dob: string | null;
+};
